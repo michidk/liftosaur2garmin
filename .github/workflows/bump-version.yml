@@ -29,6 +29,7 @@ defaults:
 jobs:
   bump:
     name: Bump version and tag
+    # renovate: datasource=github-runners depName=ubuntu
     runs-on: ubuntu-24.04
     steps:
       - name: Create release App token
@@ -47,6 +48,7 @@ jobs:
       - name: Install Python
         uses: actions/setup-python@v5
         with:
+          # renovate: datasource=python-version depName=python
           python-version: "3.12"
       - name: Get current version
         id: current
